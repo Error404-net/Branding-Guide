@@ -33,6 +33,7 @@ BUILD
   Patch only:  python3 patch_glyphs.py IN.ttf OUT.ttf   (swaps in the house-drawn glyphs)
   Bold:        python3 make_bold.py Error404Mono-Regular.ttf Error404Mono-Bold.ttf
   Nerd Font:   ./patch_nerd.sh /path/to/nerd-fonts   (after Regular and Bold)
+  Web (WOFF2): python3 make_web.py   -> web/*.woff2 (after Regular and Bold)
   Needs: fontTools, skia-pathops
 
 Upstream licence files, copied verbatim: licenses/.

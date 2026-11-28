@@ -517,6 +517,17 @@ Drilled with Jesse via rendered option sheets (`font/previews/zero-round1..4.png
 - **Fonts in docs:** VT323 and Press Start 2P are removed from the type system (BRAND.md, brandkit.md,
   DESIGN.md). Error404 Mono is the only text face outside the email and Entra fallbacks.
 
+## What's done — round 16 (WOFF2 for web and M365, 2026-11-28)
+
+- `font/make_web.py` → `font/web/Error404Mono-{Regular,Bold}.woff2` (~5.5 KB each, lossless from the TTF).
+  Script asserts what the brand center needs: Windows family name `Error404 Mono` (ID 1), style (ID 2),
+  fsType 0. Rerun after any TTF change. Nerd Font build is not converted (terminal only).
+- Page `@font-face` now loads WOFF2 first, TTF as fallback (checked: headless Chrome fetches the WOFF2).
+- New page section `#font-web`: download links, curl, CSS snippet, brand center / Viva Connections steps
+  (upload to Brand fonts, wait for Font family metadata, font package display=Bold content=Regular,
+  apply via Change the look). Fallback table and BRAND.md: SharePoint/Viva now Error404 Mono; Entra and
+  other M365 surfaces stay Courier New. **Not tested in a real tenant.**
+
 ## Known issues tracker (updated 2026-11-26)
 
 **Resolved this round (branch `third-party-guidance-cleanup`)**

@@ -7,7 +7,7 @@
 <meta name="description" content="Personal brand guidelines for Error404 / error404.net — color, typography, logo system, and treatment modes.">
 <link rel="icon" href="logos/favicon-white.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<style>@font-face{font-family:"Error404 Mono";src:url("font/Error404Mono-Regular.ttf") format("truetype");font-weight:400;font-display:swap;}@font-face{font-family:"Error404 Mono";src:url("font/Error404Mono-Bold.ttf") format("truetype");font-weight:700;font-display:swap;}  .toc{list-style:decimal; padding-left:22px; margin:12px 0 0;} .toc li{margin:6px 0;} .toc li span{color:var(--fg,#F4F1FF); opacity:.72; margin-left:12px;}
+<style>@font-face{font-family:"Error404 Mono";src:url("font/web/Error404Mono-Regular.woff2") format("woff2"),url("font/Error404Mono-Regular.ttf") format("truetype");font-weight:400;font-display:swap;}@font-face{font-family:"Error404 Mono";src:url("font/web/Error404Mono-Bold.woff2") format("woff2"),url("font/Error404Mono-Bold.ttf") format("truetype");font-weight:700;font-display:swap;}  .toc{list-style:decimal; padding-left:22px; margin:12px 0 0;} .toc li{margin:6px 0;} .toc li span{color:var(--fg,#F4F1FF); opacity:.72; margin-left:12px;}
   .ver{font-family:"Error404 Mono", Consolas, "Liberation Mono", "Courier New", monospace; font-size:12px; opacity:.6; margin:-4px 0 18px; letter-spacing:.02em;}
 </style>
 <style>
@@ -362,7 +362,8 @@
     <h3 class="sig-h3">Web-safe fallbacks</h3>
     <div class="type-row"><div class="role">Web <span style="opacity:.6">&mdash; every page and CSS surface</span></div><div class="sample"><pre class="code">font-family: "Error404 Mono", Consolas, "Liberation Mono", "Courier New", monospace;</pre></div></div>
     <div class="type-row"><div class="role">Email and paper <span style="opacity:.6">&mdash; clients cannot load web fonts</span></div><div class="sample"><pre class="code">font-family: "Courier New", Courier, monospace;</pre></div></div>
-    <div class="type-row"><div class="role">Entra and M365 <span style="opacity:.6">&mdash; Microsoft replaces custom web fonts; expected</span></div><div class="sample"><pre class="code">"Courier New", monospace</pre></div></div>
+    <div class="type-row"><div class="role">SharePoint and Viva Connections <span style="opacity:.6">&mdash; brand center font package (WOFF2, below)</span></div><div class="sample"><pre class="code">Error404 Mono</pre></div></div>
+    <div class="type-row"><div class="role">Entra and other M365 surfaces <span style="opacity:.6">&mdash; no custom fonts; expected</span></div><div class="sample"><pre class="code">"Courier New", monospace</pre></div></div>
     <div class="type-row"><div class="role">Terminal <span style="opacity:.6">&mdash; the terminal's own monospace</span></div><div class="sample"><pre class="code">Error404MonoNF, monospace</pre></div></div>
 
     <h3 class="sig-h3">Terminal install (Powerlevel10k)</h3>
@@ -393,6 +394,28 @@ perl -0pi -e '
 ' ~/.p10k.zsh
 exec zsh</pre>
     <p class="zero-note">Settings go inside the config body, not appended at the end: anything after the final p10k reload is ignored. Check that <code>os_icon</code> is in <code>POWERLEVEL9K_LEFT_PROMPT_ELEMENTS</code>. It is by default.</p>
+
+    <h3 class="sig-h3" id="font-web">Web and Microsoft 365 (WOFF2)</h3>
+    <p class="lead">WOFF2 is the compressed web format: same outlines, names and metrics as the TTF, about half the size (5.5 KB per weight). Use it for web pages, the SharePoint brand center and Viva Connections.</p>
+    <p class="zero-note"><a href="font/web/Error404Mono-Regular.woff2" download>Error404Mono-Regular.woff2</a> &middot; <a href="font/web/Error404Mono-Bold.woff2" download>Error404Mono-Bold.woff2</a></p>
+    <p class="zero-note" style="margin:14px 0 6px"><b>Download both</b> <button class="copy-cmd" type="button">Copy</button></p>
+    <pre class="sig install-cmd">for w in Regular Bold; do
+  curl -fsSLO https://branding.error404.net/font/web/Error404Mono-$w.woff2
+done</pre>
+    <p class="zero-note" style="margin:14px 0 6px"><b>CSS for a web page</b> <button class="copy-cmd" type="button">Copy</button></p>
+    <pre class="sig install-cmd">@font-face { font-family: "Error404 Mono"; font-weight: 400; font-display: swap;
+  src: url("https://branding.error404.net/font/web/Error404Mono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Error404 Mono"; font-weight: 700; font-display: swap;
+  src: url("https://branding.error404.net/font/web/Error404Mono-Bold.woff2") format("woff2"); }
+body { font-family: "Error404 Mono", Consolas, "Liberation Mono", "Courier New", monospace; }</pre>
+    <p class="zero-note"><b>SharePoint brand center and Viva Connections</b></p>
+    <ol class="zero-note" style="margin:6px 0 0; padding-left:22px; line-height:1.7;">
+      <li>A SharePoint admin turns on the brand center (SharePoint admin center). Brand managers are owners of the brand center site.</li>
+      <li>In the brand center app, open the <b>Brand fonts</b> library and upload both WOFF2 files. Wait until the <b>Font family</b> column shows <code>Error404 Mono</code>; the metadata takes a few minutes.</li>
+      <li>Create a <b>new font package</b>: display font <b>Error404 Mono Bold</b>, content font <b>Error404 Mono Regular</b>. Name it <code>Error404</code>.</li>
+      <li>SharePoint site: <b>Settings &rarr; Change the look</b>, choose the font package. Viva Connections: the same package from its branding settings.</li>
+    </ol>
+    <p class="zero-note">Notes: fonts are set per site or per Viva Connections experience. A package on the Viva Connections desktop experience also applies to the home site. Uploaded fonts and packages cannot be deleted, only hidden (set <b>Visible</b> to No), so upload the final files. Custom fonts only cover headers, navigation and Viva text; other M365 surfaces keep Microsoft's fonts.</p>
     <p class="zero-note">Licence: SIL OFL 1.1. Icon sets keep their own licences (<code>font/licenses/</code>). Credits are in the README.</p>
   </div>
 </section>

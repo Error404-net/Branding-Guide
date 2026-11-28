@@ -48,3 +48,5 @@ JetBrains Mono lowercase/symbols/arrows. Ø on the constellation edge angle (45.
 - [ ] Replace Share Tech Mono in the Office templates (re-embed the .docx font; PPTX embedding still not done)
 - [ ] Replace the Share Tech Mono references in index.html, Hugo CSS, Discord theme, OBS overlays, brand-mcp, Technitium block page
 - [ ] Keep Courier New in the paper/Machine-mode docs and email signatures (email clients cannot load web fonts)
+- [x] WOFF2 web build (`make_web.py` → `web/`) for pages, SharePoint brand center, Viva Connections
+- [ ] Upload the WOFF2 pair to a real brand center and confirm the Font family column fills in

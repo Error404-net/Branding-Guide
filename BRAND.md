@@ -284,7 +284,8 @@ One house face sets all text, headings included. The Nerd Font build is for the 
 | Terminal | Error404 Mono Nerd Font (PostScript `Error404MonoNF`) | the terminal's own monospace | Shell and prompt, with Nerd Font icons and the constellation OS icon |
 | Wordmark | Hand-built block lettering | n/a | Artwork, not a font |
 | Email and paper | Courier New | `Courier, monospace` | Email clients cannot load web fonts |
-| Entra and M365 | Courier New | `monospace` | Microsoft replaces custom web fonts. Expected |
+| SharePoint and Viva Connections | Error404 Mono (WOFF2, brand center font package) | Microsoft default | See `font/web/` and the page section "Web and Microsoft 365" |
+| Entra and other M365 surfaces | Courier New | `monospace` | No custom fonts. Expected |
 
 **Web-safe fallback stack** (use on every web surface):
 
