@@ -58,7 +58,7 @@ tried, rather than answering from stale defaults.
 | `brand_section` | Any section of `BRAND.md` or `DESIGN.md`, verbatim |
 | `check_contrast` | WCAG 2.1 ratio and pass/fail for a colour pair. Accepts hex or token names |
 | `review_copy` | Lint copy against the fixed terminology, the STE rules, the voice rule, and stray contact details |
-| `pick_mode` | Decide Digital vs Machine mode for a described surface |
+| `pick_mode` | Decide Digital, Machine, or Machine Night mode for a described surface |
 
 ## In practice
 

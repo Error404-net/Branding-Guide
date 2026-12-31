@@ -60,8 +60,9 @@ A branded, self-contained splash for Technitium DNS's **Block Page** app. It rea
                         night/daylight icon pair.
   > wordmark lockup  : icon + "ERROR404.NET" wordmark, used wherever the full
                         domain name should read out loud
-  > treatment modes  : Digital (full color/glow) vs. Machine (black only,
-                        ASCII-forward — automated senders, plain text, paper)
+  > treatment modes  : Digital (full color/glow) / Machine (black on white,
+                        ASCII-forward — automated senders, plain text, paper) /
+                        Machine Night (white on pure black — dark system surfaces)
   > tagline (locked) : !ignore -> return "404: style not found"
   > for AI agents    : see AGENTS.md — portable instructions for coding
                         agents/skills that should pull this guide as their

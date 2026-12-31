@@ -107,11 +107,13 @@
   @media (max-width:720px){.zero-steps.two{grid-template-columns:1fr;}}
 
   /* modes */
-  .modes{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .modes{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;}
   @media (max-width:720px){.modes{grid-template-columns:1fr;}}
   .mode-card{border:1px solid var(--border); border-radius:6px; padding:22px;}
   .mode-card.digital{background:linear-gradient(160deg, rgba(77,225,255,0.08), rgba(255,95,162,0.06));}
   .mode-card.print{background:#F4F1FF; color:#111; }
+  .mode-card.night{background:#000000; color:#FFFFFF; border-color:rgba(255,255,255,0.35);}
+  .mode-card.night code.inline-code{background:rgba(255,255,255,0.14);}
   .mode-card h3{margin-top:0; font-size:14px; letter-spacing:1px;}
   .mode-card ul{padding-left:18px; font-size:13px; margin:0;}
   .mode-card li{margin-bottom:6px;}
@@ -226,7 +228,7 @@
       <li><a href="#mark">The mark</a><span>Logo, Icon, and build rules</span></li>
       <li><a href="#colour">Colour</a><span>The Arcade New Wave palette and neon accents</span></li>
       <li><a href="#type">Type</a><span>Error404 Mono, fallbacks, and the terminal install</span></li>
-      <li><a href="#modes">Modes</a><span>Digital and Machine mode</span></li>
+      <li><a href="#modes">Modes</a><span>Digital, Machine, and Machine Night modes</span></li>
       <li><a href="#signature">Signature</a><span>Email signature generator</span></li>
       <li><a href="#gravatar">Gravatar</a><span>Profile images</span></li>
       <li><a href="#templates">Templates</a><span>Word, PowerPoint, email, and report files</span></li>
@@ -423,8 +425,8 @@ body { font-family: "Error404 Mono", Consolas, "Liberation Mono", "Courier New",
 <section id="modes">
   <div class="wrap">
     <h2><span class="num">06</span>Modes</h2>
-    <p class="ver">Added 2026-10-05 (f73154d) · Last updated 2026-11-26 (01e02f1, renamed Machine mode)</p>
-    <p class="lead">Every surface is one of two modes. Digital is for a person looking at a screen. Machine mode is for everything a system sends, and for paper.</p>
+    <p class="ver">Added 2026-10-05 (f73154d) · Last updated 2026-11-26 (01e02f1, renamed Machine mode) · 2026-12-31 (added Machine Night mode)</p>
+    <p class="lead">Every surface is one of three modes. Digital is for a person looking at a screen. Machine mode and Machine Night mode are for everything a system sends: black on white, or white on black. Paper uses Machine mode.</p>
     <div class="modes">
       <div class="mode-card digital">
         <h3>DIGITAL</h3>
@@ -438,6 +440,14 @@ body { font-family: "Error404 Mono", Consolas, "Liberation Mono", "Courier New",
         <ul>
           <li>Alerts, notifications, scheduled reports, and paper</li>
           <li>Plain text first. Black on white. No colour.</li>
+          <li>ASCII rules and <code class="inline-code">::</code> / <code class="inline-code">~/</code> notation carry the identity</li>
+        </ul>
+      </div>
+      <div class="mode-card night">
+        <h3>MACHINE, NIGHT</h3>
+        <ul>
+          <li>Dark terminals, consoles, system alerts, and dashboards</li>
+          <li>Plain text first. White on pure black (<code class="inline-code">#FFFFFF</code> on <code class="inline-code">#000000</code>). No colour, no glow.</li>
           <li>ASCII rules and <code class="inline-code">::</code> / <code class="inline-code">~/</code> notation carry the identity</li>
         </ul>
       </div>

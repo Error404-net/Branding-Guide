@@ -55,8 +55,9 @@ server.registerTool(
       },
       modes: {
         Digital: 'Screens you control. Full palette, glow, glitch lockup.',
-        Machine: 'Automated and non-human senders, plain-text mail, paper, PDF, Word. Black on white.',
-        exception: 'PowerPoint is an export but stays Digital — slides are a screen medium.',
+        Machine: 'Automated and non-human senders, plain-text mail, paper, PDF, Word. Black on white (#000000 on #FFFFFF).',
+        'Machine Night': 'Dark system-rendered surfaces: terminals, consoles, dark alerts, dashboards. White on pure black (#FFFFFF on #000000). No colour, no glow. Plain-text first with ASCII rules and :: / ~/ notation.',
+        exception: 'PowerPoint is an export but stays Digital — slides are a screen medium. Paper always uses Machine mode.',
       },
       terminology: {
         mark: 'the Libra graphic, either form (umbrella term)',
@@ -207,15 +208,17 @@ server.registerTool(
   {
     title: 'Pick the treatment mode',
     description:
-      'Decide whether a surface is Digital or Machine mode. Every Error404 surface resolves ' +
-      'to exactly one; there is no third.',
+      'Decide whether a surface is Digital, Machine, or Machine Night mode. Every Error404 ' +
+      'surface resolves to exactly one of the three.',
     inputSchema: {
-      surface: z.string().describe('What is being made, e.g. "a Word report for a client" or "the site header".'),
+      surface: z.string().describe('What is being made, e.g. "a Word report for a client", "a dark monitoring dashboard", or "the site header".'),
     },
   },
   async ({ surface }) => {
     const s = surface.toLowerCase();
-    const machineish = /\b(alert|alerts|notification|notifications|automated|automatic|scheduled|cron|monitoring|scanner|noreply|no-reply|non-human|bot|plain text|plain-text|smtp|relay|digest|print|printed|pdf|word|docx|letterhead|envelope|invoice|memo|fax|hard copy)\b/.test(s);
+    const machineish = /\b(alert|alerts|notification|notifications|automated|automatic|scheduled|cron|monitoring|scanner|noreply|no-reply|non-human|bot|plain text|plain-text|smtp|relay|digest|print|printed|pdf|word|docx|letterhead|envelope|invoice|memo|fax|hard copy|terminal|console|dashboard|nfo|status screen)\b/.test(s);
+    const paperish = /\b(print|printed|paper|pdf|word|docx|letterhead|envelope|invoice|memo|fax|hard copy)\b/.test(s);
+    const nightish = /\b(dark|night|nfo|black background|black-on-black|terminal|console)\b/.test(s);
     const humanMail = /\b(email|inbox|mail|signature)\b/.test(s);
     const slides = /\b(powerpoint|pptx|slide|deck|presentation)\b/.test(s);
 
@@ -226,11 +229,19 @@ server.registerTool(
         apply: 'Full Arcade New Wave palette, glitch lockup, display + body faces.',
       });
     }
+    if (machineish && nightish && !paperish) {
+      return text({
+        mode: 'Machine Night',
+        why: 'A machine or system surface that renders dark; polarity is the only difference from Machine mode.',
+        apply: 'White on pure black (#FFFFFF on #000000). No colour, no glow, no accent rule. Flat white monochrome mark. Plain-text first; ASCII rules and bracket fields carry the identity. One face throughout.',
+      });
+    }
     if (machineish) {
       return text({
         mode: 'Machine',
         why: 'The sender is a machine, or the surface is plain text or paper.',
-        apply: 'Black on white. No colour, no glow, no accent rule. Flat monochrome mark. ASCII rules and bracket fields carry the identity. One face throughout.',
+        apply: 'Black on white (#000000 on #FFFFFF). No colour, no glow, no accent rule. Flat black monochrome mark. ASCII rules and bracket fields carry the identity. One face throughout.',
+        ...(paperish ? {} : { caution: 'If the same system surface renders dark, use Machine Night mode instead.' }),
       });
     }
     return text({
@@ -239,7 +250,7 @@ server.registerTool(
         ? 'Mail from a person, so Digital rules apply; the signature has its own light-touch spec in DESIGN.md.'
         : 'No automated-sender, plain-text, or paper signal detected, so this reads as a screen you control.',
       apply: 'Full Arcade New Wave palette, glitch lockup, display + body faces.',
-      caution: 'If a machine sends this surface, or it has to survive as plain text or paper, it is Machine mode instead.',
+      caution: 'If a machine sends this surface, or it has to survive as plain text or paper, use Machine mode (or Machine Night mode for a dark system surface) instead.',
     });
   }
 );
