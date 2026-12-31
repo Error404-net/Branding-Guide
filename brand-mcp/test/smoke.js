@@ -64,6 +64,7 @@ let j = json(r);
 check('brand_context returns locked tagline', j?.tagline?.includes('Message not found'));
 check('brand_context flags the signature exception', j?.tagline_exception?.toLowerCase().includes('signature'));
 check('brand_context includes real token values', j?.tokens?.['--e404-accent-primary'] === '#4DE1FF', j?.tokens?.['--e404-accent-primary']);
+check('brand_context includes Machine Night mode', j?.modes?.['Machine Night']?.includes('#FFFFFF on #000000'));
 
 // brand_tokens
 r = await send('tools/call', { name: 'brand_tokens', arguments: { filter: 'accent' } });
@@ -112,6 +113,7 @@ check('review_copy passes clean copy', j?.ok === true, `errors=${j?.counts?.erro
 // third party's own field name, must not fire.
 const falsePositives = [
   ['Machine mode is black only.', 'correct mode name not flagged'],
+  ['Machine Night mode is white on black.', 'correct Machine Night mode name not flagged'],
   ['Use the Logo at 128 px and up and the Icon below that.', 'Logo and Icon are approved terms'],
   ['Upload the banner logo at 280x60 and the square logo at 240x240.', 'Entra field names "banner logo"/"square logo" not flagged'],
   ['Apply the Office theme file, then load the Discord client theme.', '"theme" as a real file not flagged as the palette'],
@@ -185,6 +187,12 @@ r = await send('tools/call', { name: 'pick_mode', arguments: { surface: 'a Power
 check('pick_mode -> Digital for slides (the exception)', json(r)?.mode === 'Digital');
 r = await send('tools/call', { name: 'pick_mode', arguments: { surface: 'the site header' } });
 check('pick_mode -> Digital for screens', json(r)?.mode === 'Digital');
+r = await send('tools/call', { name: 'pick_mode', arguments: { surface: 'a dark-mode monitoring dashboard' } });
+check('pick_mode -> Machine Night for dark system surfaces', json(r)?.mode === 'Machine Night');
+r = await send('tools/call', { name: 'pick_mode', arguments: { surface: 'an NFO-style terminal status screen' } });
+check('pick_mode -> Machine Night for dark terminals', json(r)?.mode === 'Machine Night');
+r = await send('tools/call', { name: 'pick_mode', arguments: { surface: 'a printed dark-themed PDF report' } });
+check('pick_mode -> Machine for paper even when described dark', json(r)?.mode === 'Machine');
 
 child.kill();
 const failed = results.filter((r) => !r.pass);

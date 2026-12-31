@@ -59,7 +59,7 @@ space defaults to.
 
 **Differentials.** A committed period aesthetic applied with real discipline: a
 locked palette, a fixed meaning per accent, a primary mark built from real
-astronomical data, and a two-mode treatment split that survives contact with
+astronomical data, and a three-mode treatment split that survives contact with
 Microsoft Word.
 
 **Territory.** Where security engineering meets the demoscene.
@@ -165,9 +165,10 @@ signature exception applies — not used in outbound email.
    reference. Nothing is an approximation of a thing it could have been.
 2. **One meaning per signal.** Each accent color carries one fixed job across
    every surface. Consistency comes from restraint, not from volume.
-3. **Two modes, no third.** Digital where a person is looking at a screen the owner
-   controls; Machine mode where the sender is a machine or the medium is plain
-   text. Every surface resolves to one of the two.
+3. **Three modes, no fourth.** Digital where a person is looking at a screen the
+   owner controls; Machine mode where the sender is a machine or the medium is
+   plain text or paper; Machine Night mode where a system surface renders dark.
+   Every surface resolves to one of the three.
 4. **Legible under substitution.** The system assumes fonts will fail to load,
    platforms will override the stack, and printers will drop color. It is built
    to survive all three.
@@ -213,7 +214,7 @@ internal notes. Those stay in voice even where that bends a rule above.
 | `ERROR404.NET` lettering | **wordmark** | logotype, text logo |
 | Mark and wordmark together | **lockup** | combo |
 | A version of the mark | **variant** | colorway, cut, pull, flavor |
-| The two treatment systems | **Digital mode**, **Machine mode** | print mode, color mode, corporate mode, Print/Corporate |
+| The three treatment systems | **Digital mode**, **Machine mode**, **Machine Night mode** | print mode, color mode, corporate mode, Print/Corporate, night mode |
 | The color system | **Arcade New Wave** | the palette, the theme, the scheme |
 
 **We say / never say:**
@@ -223,6 +224,7 @@ internal notes. Those stay in voice even where that bends a rule above.
 | "The palette is locked." | "The palette is finalized for now." |
 | "Use the mark on a scrim." | "Try to keep it visible, if possible." |
 | "Machine mode is black only." | "Machine mode is more subtle." |
+| "Machine Night mode is white on black." | "Machine mode is just dark." |
 | "This is not decided yet." | "TBD" / "coming soon" |
 
 **Identity boundaries.** Never write in first-person plural as a company.
@@ -268,6 +270,8 @@ nothing else: not text, not UI, not links.
 - `#231451` and `#170C38` are a background *pair*, not five accents plus one.
   `#170C38` is never used as an accent.
 - Machine mode uses none of the above: black on white, nothing else.
+- Machine Night mode uses none of the above: white on pure black
+  (`#FFFFFF` on `#000000`), nothing else.
 - Say "purple" only about the background pair above. There is no separate brand
   purple; `#231451` is the whole story.
 - Accessibility overrides brand. Where an accent fails contrast against its
@@ -394,23 +398,26 @@ never a gradient or a glow.
 
 **Treatment modes.**
 
-| | Digital mode | Machine mode |
-|---|---|---|
-| Used for | Web, PowerPoint, social, merch, any screen you control | Automated and non-human senders: alerts, notifications, scheduled reports. Also paper and documents (Word, PDF, letterhead), which share the same constraint |
-| Color | Full Arcade New Wave | Black on white. No color, no accent rule |
-| Mark | Full glitch/chromatic-offset lockup | Flat monochrome mark only |
-| Identity carrier | Neon geometry, scanlines, glow | ASCII rules, boxed fields, bracket notation |
+| | Digital mode | Machine mode | Machine Night mode |
+|---|---|---|---|
+| Used for | Web, PowerPoint, social, merch, any screen you control | Automated and non-human senders: alerts, notifications, scheduled reports. Also paper and documents (Word, PDF, letterhead), which share the same constraint | Dark system-rendered surfaces: terminals, consoles, dark alerts, dashboards |
+| Color | Full Arcade New Wave | Black on white (`#000000` on `#FFFFFF`). No color, no accent rule | White on pure black (`#FFFFFF` on `#000000`). No color, no glow, no accent rule |
+| Mark | Full glitch/chromatic-offset lockup | Flat monochrome black mark only | Flat monochrome white mark only |
+| Identity carrier | Neon geometry, scanlines, glow | ASCII rules, boxed fields, bracket notation | ASCII rules, boxed fields, bracket notation |
 
 PowerPoint is the one documented exception: it is an export but stays in Digital
-mode, because slides are a screen medium.
+mode, because slides are a screen medium. Paper always uses Machine mode, even
+when the same report has a dark screen view.
 
-**Why Machine mode exists.** Automated systems (monitoring, scanners, schedulers,
-anything that sends mail without a person behind it) often cannot send rich HTML
-email, and many recipients read mail as plain text anyway. Machine mode is how a
-plain-text message still reads as Error404: ASCII rules, bracket fields, and
+**Why Machine mode and Machine Night mode exist.** Automated systems
+(monitoring, scanners, schedulers, anything that sends mail without a person
+behind it) often cannot send rich HTML email, and many recipients read mail as
+plain text anyway. Both machine treatments are how a plain-text message or a
+dark system surface still reads as Error404: ASCII rules, bracket fields, and
 `::` / `~/` notation do the branding that color and a logo would do elsewhere.
-A human-sent email signature is not Machine mode; it has its own light-touch
-spec in `DESIGN.md`.
+Choose Machine Night mode only when the surface itself renders dark; polarity
+is the only difference between the two. A human-sent email signature is not
+Machine mode; it has its own light-touch spec in `DESIGN.md`.
 
 ## Default mark (LOCKED)
 

@@ -528,6 +528,23 @@ Drilled with Jesse via rendered option sheets (`font/previews/zero-round1..4.png
   apply via Change the look). Fallback table and BRAND.md: SharePoint/Viva now Error404 Mono; Entra and
   other M365 surfaces stay Courier New. **Not tested in a real tenant.**
 
+## What's done — round 17 (third treatment mode: Machine Night, 2026-12-31)
+
+- Added **Machine Night mode** on branch `feature/machine-night-mode`: third card
+  `MACHINE, NIGHT` in `index.html` §06 (white `#FFFFFF` on pure black `#000000`,
+  no colour, no glow, plain-text first with the same ASCII rules and `::` / `~/`
+  notation; flat white monochrome mark). Two-mode rules updated to three across
+  `BRAND.md`, `DESIGN.md`, `brandkit.md`, `README.md`, `CLAUDE.md`, `index.html`
+  TOC/§06 CSS, `styleguide` docs and Storybook backgrounds, and `brand-mcp`
+  (`brand_context`, `pick_mode`, README, smoke tests).
+- Decision rule: dark system-rendered surfaces (terminals, consoles, dark alerts,
+  dashboards) → Machine Night; paper, PDF, Word, plain-text mail → Machine
+  (black on white); slides stay Digital. Polarity is the only difference between
+  the two machine treatments. `monogram-night.svg` / "Icon — Night" remains a
+  white *mark variant* for dark backgrounds, not the mode name.
+- `Hugo-template`'s existing `nfo` theme (black + gray/white mono) is a
+  compatible reference implementation; its gray ramp was left untouched.
+
 ## Known issues tracker (updated 2026-11-26)
 
 **Resolved this round (branch `third-party-guidance-cleanup`)**

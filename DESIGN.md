@@ -79,6 +79,7 @@ estimated.
 | `--accent-status` | 10.99:1 | 12.37:1 | 11.75:1 | AAA |
 
 Machine mode is black on white: 21.00:1.
+Machine Night mode is white on pure black: 21.00:1.
 
 > **Resolved (2026-09-07).** A stray `#655E93` — not a real token, and not
 > `--text-subtle` — measured **2.77:1** on `#231451`: below the 4.5:1
@@ -110,7 +111,8 @@ Machine mode is black on white: 21.00:1.
 - Each accent keeps its `BRAND.md` meaning. Do not reassign one to suit a layout.
 - Accessibility overrides brand. Where a combination fails contrast, change the
   implementation and note the change. Never ship the failing combination.
-- Machine mode uses **none** of these tokens. Black on white.
+- Machine mode and Machine Night mode use **none** of these tokens.
+  `#000000` on `#FFFFFF` or `#FFFFFF` on `#000000`.
 
 ```css
 :root {
@@ -273,20 +275,21 @@ Focus must stay visible for keyboard users. This overrides any brand concern.
 
 ## 5. Modes
 
-Every surface resolves to exactly one mode. There is no third.
+Every surface resolves to exactly one of three modes.
 
-| | Digital | Machine |
-|---|---|---|
-| Trigger | Screen you control | Automated or non-human sender, plain-text mail, paper, PDF, Word |
-| Surface | `--surface` / `--surface-deep` | `#FFFFFF` |
-| Text | Neutral ramp | `#000000` |
-| Accents | Up to two | None |
-| Mark | Full lockup with offset layers | Flat monochrome |
-| Identity carrier | Neon geometry, scanlines, glow | ASCII rules, boxed fields, `>` `::` `~/` |
-| Type | One house face | Error404 Mono throughout |
+| | Digital | Machine | Machine Night |
+|---|---|---|---|
+| Trigger | Screen you control | Automated or non-human sender, plain-text mail, paper, PDF, Word | Dark system-rendered surface: terminal, console, dark alert, dashboard |
+| Surface | `--surface` / `--surface-deep` | `#FFFFFF` | `#000000` |
+| Text | Neutral ramp | `#000000` | `#FFFFFF` |
+| Accents | Up to two | None | None |
+| Mark | Full lockup with offset layers | Flat monochrome black | Flat monochrome white |
+| Identity carrier | Neon geometry, scanlines, glow | ASCII rules, boxed fields, `>` `::` `~/` | ASCII rules, boxed fields, `>` `::` `~/` |
+| Type | One house face | Error404 Mono throughout | Error404 Mono throughout |
 
 PowerPoint is the single documented exception: an export that stays Digital,
-because slides are a screen medium.
+because slides are a screen medium. Paper always uses Machine mode, even when
+the same report has a dark screen view.
 
 ---
 
@@ -341,6 +344,7 @@ backdrop (`#231451` @ 90% opacity).
 Before emitting an Error404 surface, verify:
 
 1. Correct mode selected. Automated sender, plain text, or paper → Machine mode.
+   Dark system-rendered surface → Machine Night mode.
 2. Colors come from tokens. No raw hex outside `:root`.
 3. At most two accents on the surface.
 4. Every `font-family` ends in a generic fallback.
@@ -348,7 +352,7 @@ Before emitting an Error404 surface, verify:
 6. Contrast checked against §1.4. Accessibility wins over brand.
 7. Focus outlines present and visible.
 8. Terminology matches the `BRAND.md` table: **mark**, **wordmark**, **lockup**,
-   **variant**, **Digital mode**, **Machine mode**.
+   **variant**, **Digital mode**, **Machine mode**, **Machine Night mode**.
 9. Instructional copy follows the STE rules in `BRAND.md`.
 10. No real contact details. Placeholder tokens only.
 11. Logo/mark: use canonical default (no-ring multicolor) for mark placement

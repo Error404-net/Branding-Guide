@@ -52,15 +52,16 @@ that treatment was tried and retired for good.
 
 ---
 
-## Two modes, no third
+## Three modes, no fourth
 
-| Digital | Machine |
-|---|---|
-| Screens you control | Automated senders, plain-text mail, paper, PDF, Word |
-| Full palette, glow, glitch lockup | Black on white, flat mono mark |
+| Digital | Machine | Machine Night |
+|---|---|---|
+| Screens you control | Automated senders, plain-text mail, paper, PDF, Word | Dark terminals, consoles, dark alerts, dashboards |
+| Full palette, glow, glitch lockup | `#000000` on `#FFFFFF`, flat black mono mark | `#FFFFFF` on `#000000`, flat white mono mark |
 
 If a machine sends it, or it has to survive as plain text or paper → Machine mode.
-PowerPoint is the one exception and stays Digital.
+Use Machine Night mode when that system surface renders dark. Paper always uses
+Machine mode. PowerPoint is the one exception and stays Digital.
 
 ---
 

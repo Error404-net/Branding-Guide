@@ -11,8 +11,9 @@ const preview = {
         surface: { name: 'Surface', value: '#231451' },
         deep: { name: 'Surface deep', value: '#170C38' },
         raised: { name: 'Surface raised', value: '#1C1044' },
-        // Machine mode is a real brand surface, not a debug view.
-        print: { name: 'Print / Corporate', value: '#FFFFFF' },
+        // Machine and Machine Night are real brand surfaces, not debug views.
+        machine: { name: 'Machine', value: '#FFFFFF' },
+        'machine-night': { name: 'Machine Night', value: '#000000' },
       },
     },
   },
