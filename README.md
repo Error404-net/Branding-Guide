@@ -4,13 +4,23 @@
 
 ## Gravatar & profile images
 
+Logo (with `4Ø4`) — default on the guide:
+
+| Multicolor | Night | Daylight |
+| :---: | :---: | :---: |
+| ![Multicolor 4Ø4 Logo avatar](gravatar/avatar-logo-color-1024.png) | ![Night 4Ø4 Logo avatar](gravatar/avatar-logo-night-1024.png) | ![Daylight 4Ø4 Logo avatar](gravatar/avatar-logo-daylight-1024.png) |
+
+Icon (no `4Ø4`), recommended where an avatar renders below 128 px:
+
 | Multicolor | Night | Daylight |
 | :---: | :---: | :---: |
 | ![Multicolor avatar](gravatar/avatar-color-1024.png) | ![Night avatar](gravatar/avatar-night-1024.png) | ![Daylight avatar](gravatar/avatar-daylight-1024.png) |
 
-Download a 1024 × 1024 avatar and the matching profile background from [gravatar/](gravatar/README.md), or use the guide's live square/circle preview and download controls. The files use the canonical Libra symbol with room for circular crops. Upload and assign your choice in Gravatar; the downloads do not update your account automatically.
+Download a 1024 × 1024 avatar, the matching profile background, and arcade-photo banners in 11 sizes from [gravatar/](gravatar/README.md), or use the guide's live square/circle preview and download controls. The files use the canonical Libra mark with room for circular crops. Upload and assign your choice in Gravatar; the downloads do not update your account automatically.
 
 ![Matching profile background](gravatar/profile-background-1920x1080.png)
+
+![Arcade background banner, 1584 × 396](gravatar/banners/banner-arcade-1584x396.png)
 
 ## Technitium-Blocked
 

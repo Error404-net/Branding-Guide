@@ -184,6 +184,13 @@
   .gravatar-previews img{width:160px;height:160px;max-width:100%;}
   .gravatar-previews .circle{border-radius:50%;}
   .gravatar-background{display:block;width:100%;max-width:640px;height:auto;margin:20px 0;}
+  .banner-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:20px 0 0;}
+  .banner-card{border:1px solid var(--border); border-radius:6px; background:var(--panel); padding:12px; font-size:12px;}
+  .banner-card img{display:block; width:100%; height:auto; border-radius:3px; border:1px solid var(--border);}
+  .banner-card .meta{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;}
+  .banner-card .meta span{opacity:0.8;}
+  .banner-card .meta strong{opacity:1;}
+  .banner-card .meta a{white-space:nowrap;}
   #gravatar select{font:inherit;padding:10px;background:var(--bg);color:var(--fg);border:1px solid var(--fg);max-width:100%;}
   #gravatar a:focus-visible,#gravatar select:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;}
   nav .wrap,nav ul{flex-wrap:wrap;}
@@ -506,30 +513,52 @@ ERROR404.NET</pre>
 <section id="gravatar">
   <div class="wrap">
     <h2><span class="num">08</span>Gravatar / profile images</h2>
-    <p class="ver">Added 2026-10-05 (f73154d) · Last updated 2026-11-26 (01e02f1)</p>
-    <p class="lead">The same Libra symbol as the email signature, ready for your profile. Choose a treatment, check the square and circle crops, then download the PNG.</p>
+    <p class="ver">Added 2026-10-05 (f73154d) · Last updated 2026-11-26 (01e02f1) · 2026-12-31 (added 4Ø4 Logo avatars and arcade banners)</p>
+    <p class="lead">The Libra mark ready for your profile. Choose the Icon or the 4Ø4 Logo, check the square and circle crops, then download the PNG.</p>
     <label for="gravatarVariant">Avatar treatment</label>
     <select id="gravatarVariant">
-      <option value="color">Multicolor / Arcade indigo</option>
-      <option value="night">Monochrome / night</option>
-      <option value="daylight">Monochrome / daylight</option>
+      <optgroup label="Logo · with 4Ø4">
+        <option value="logo-color" selected>Multicolor / Arcade indigo</option>
+        <option value="logo-night">Monochrome / night</option>
+        <option value="logo-daylight">Monochrome / daylight</option>
+      </optgroup>
+      <optgroup label="Icon · no 4Ø4">
+        <option value="color">Multicolor / Arcade indigo</option>
+        <option value="night">Monochrome / night</option>
+        <option value="daylight">Monochrome / daylight</option>
+      </optgroup>
     </select>
     <div class="gravatar-previews">
-      <figure><img data-gravatar-preview src="gravatar/avatar-color-1024.png" width="160" height="160" alt="ERROR404.NET multicolor avatar"><figcaption>Square preview</figcaption></figure>
-      <figure><img data-gravatar-preview class="circle" src="gravatar/avatar-color-1024.png" width="160" height="160" alt="ERROR404.NET multicolor avatar, circle crop"><figcaption>Circle crop</figcaption></figure>
+      <figure><img data-gravatar-preview src="gravatar/avatar-logo-color-1024.png" width="160" height="160" alt="ERROR404.NET multicolor 4Ø4 Logo avatar"><figcaption>Square preview</figcaption></figure>
+      <figure><img data-gravatar-preview class="circle" src="gravatar/avatar-logo-color-1024.png" width="160" height="160" alt="ERROR404.NET multicolor 4Ø4 Logo avatar, circle crop"><figcaption>Circle crop</figcaption></figure>
     </div>
     <div class="sig-actions">
-      <a class="btn primary" id="gravatarDownload" href="gravatar/avatar-color-1024.png" download>Download avatar PNG · 1024 × 1024</a>
-      <a class="btn" id="gravatarSource" href="gravatar/avatar-color-1024.svg" download>Download SVG source</a>
+      <a class="btn primary" id="gravatarDownload" href="gravatar/avatar-logo-color-1024.png" download>Download avatar PNG · 1024 × 1024</a>
+      <a class="btn" id="gravatarSource" href="gravatar/avatar-logo-color-1024.svg" download>Download SVG source</a>
       <a class="btn" href="https://gravatar.com/profile/avatars">Open Gravatar editor</a>
     </div>
-    <p class="sig-hint">Upload the PNG in Gravatar, preserve the padding in the crop, and assign it to your verified email address. Select a G rating for these brand marks. Downloads do not change your account automatically.</p>
+    <p class="sig-hint">Upload the PNG in Gravatar, preserve the padding in the crop, and assign it to your verified email address. Select a G rating for these brand marks. Downloads do not change your account automatically. Logo variants include the <code class="inline-code">4Ø4</code> numerals at 1024 px; <a href="BRAND.md">BRAND.md</a> still recommends the icon-only treatment where an avatar renders below 128 px.</p>
     <h3 class="sig-h3">Matching profile background</h3>
     <img class="gravatar-background" src="gravatar/profile-background-1920x1080.png" width="1920" height="1080" loading="lazy" alt="Indigo (#231451) profile background with the multicolor Libra constellation on the right">
     <a class="btn" href="gravatar/profile-background-1920x1080.png" download>Download background · 1920 × 1080</a>
     <p class="sig-hint">Optional background artwork. Check the crop in your profile design settings.
       <a href="https://github.com/Error404-net/Branding-Guide/tree/main/gravatar">All assets and setup instructions</a> ·
       <a href="https://support.gravatar.com/basic/">Gravatar support</a></p>
+    <h3 class="sig-h3">Arcade background banners</h3>
+    <p class="lead" style="font-size:12.5px;">The arcade reference photo with an Arcade indigo scrim and the 4Ø4 Logo on the right. The left stays clear for profile photos and platform UI. Each size ships as PNG with an editable SVG source.</p>
+    <div class="banner-grid">
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1584x396.png" download><img src="gravatar/banners/banner-arcade-1584x396.png" width="1584" height="396" loading="lazy" alt="Arcade background banner, 1584 × 396, LinkedIn cover"></a><div class="meta"><span><strong>1584 × 396</strong> · LinkedIn cover</span><span><a href="gravatar/banners/banner-arcade-1584x396.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1584x396.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1128x191.png" download><img src="gravatar/banners/banner-arcade-1128x191.png" width="1128" height="191" loading="lazy" alt="Arcade background banner, 1128 × 191, LinkedIn company banner"></a><div class="meta"><span><strong>1128 × 191</strong> · LinkedIn company</span><span><a href="gravatar/banners/banner-arcade-1128x191.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1128x191.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1500x500.png" download><img src="gravatar/banners/banner-arcade-1500x500.png" width="1500" height="500" loading="lazy" alt="Arcade background banner, 1500 × 500, X header"></a><div class="meta"><span><strong>1500 × 500</strong> · X header</span><span><a href="gravatar/banners/banner-arcade-1500x500.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1500x500.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1640x624.png" download><img src="gravatar/banners/banner-arcade-1640x624.png" width="1640" height="624" loading="lazy" alt="Arcade background banner, 1640 × 624, Facebook cover"></a><div class="meta"><span><strong>1640 × 624</strong> · Facebook cover</span><span><a href="gravatar/banners/banner-arcade-1640x624.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1640x624.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-2560x1440.png" download><img src="gravatar/banners/banner-arcade-2560x1440.png" width="2560" height="1440" loading="lazy" alt="Arcade background banner, 2560 × 1440, YouTube channel banner"></a><div class="meta"><span><strong>2560 × 1440</strong> · YouTube banner</span><span><a href="gravatar/banners/banner-arcade-2560x1440.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-2560x1440.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-960x540.png" download><img src="gravatar/banners/banner-arcade-960x540.png" width="960" height="540" loading="lazy" alt="Arcade background banner, 960 × 540, Discord server banner"></a><div class="meta"><span><strong>960 × 540</strong> · Discord server</span><span><a href="gravatar/banners/banner-arcade-960x540.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-960x540.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1920x1080.png" download><img src="gravatar/banners/banner-arcade-1920x1080.png" width="1920" height="1080" loading="lazy" alt="Arcade background banner, 1920 × 1080, Discord invite splash"></a><div class="meta"><span><strong>1920 × 1080</strong> · Discord invite</span><span><a href="gravatar/banners/banner-arcade-1920x1080.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1920x1080.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1920x640.png" download><img src="gravatar/banners/banner-arcade-1920x640.png" width="1920" height="640" loading="lazy" alt="Arcade background banner, 1920 × 640"></a><div class="meta"><span><strong>1920 × 640</strong> · Wide banner</span><span><a href="gravatar/banners/banner-arcade-1920x640.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1920x640.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1200x400.png" download><img src="gravatar/banners/banner-arcade-1200x400.png" width="1200" height="400" loading="lazy" alt="Arcade background banner, 1200 × 400"></a><div class="meta"><span><strong>1200 × 400</strong> · General banner</span><span><a href="gravatar/banners/banner-arcade-1200x400.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1200x400.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1280x720.png" download><img src="gravatar/banners/banner-arcade-1280x720.png" width="1280" height="720" loading="lazy" alt="Arcade background banner, 1280 × 720"></a><div class="meta"><span><strong>1280 × 720</strong> · 16:9 banner</span><span><a href="gravatar/banners/banner-arcade-1280x720.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1280x720.svg" download>SVG</a></span></div></div>
+      <div class="banner-card"><a href="gravatar/banners/banner-arcade-1000x300.png" download><img src="gravatar/banners/banner-arcade-1000x300.png" width="1000" height="300" loading="lazy" alt="Arcade background banner, 1000 × 300"></a><div class="meta"><span><strong>1000 × 300</strong> · Compact banner</span><span><a href="gravatar/banners/banner-arcade-1000x300.png" download>PNG</a> · <a href="gravatar/banners/banner-arcade-1000x300.svg" download>SVG</a></span></div></div>
+    </div>
   </div>
 </section>
 <section id="templates">
